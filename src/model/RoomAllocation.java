@@ -83,23 +83,30 @@ public class RoomAllocation {
         return false;
     }
 
-    // Cancel the allocation
-    public boolean cancel(String reason) {
+	public boolean cancel(String reason) {
+	    if (!active) {
+	        System.out.println("No active allocation found.");
+	        return false;
+	    }
+	
+	    if (reason == null || reason.trim().isEmpty()) {
+	        System.out.println("Please provide a reason.");
+	        return false;
+	    }
+	
+	    if (!room.releaseSpace()) {
+	        return false;
+	    }
+	
+	    active = false;
+	    endDate = "Cancelled";
+	
+	    System.out.println("Allocation cancelled successfully.");
+	    System.out.println("Reason: " + reason);
+	
+	    return true;
+	}
 
-        if (!active) {
-            System.out.println("No active allocation found.");
-            return false;
-        }
-
-        active = false;
-
-        System.out.println("Allocation cancelled.");
-        System.out.println("Reason: " + reason);
-
-        return true;
-    }
-
-    // Display allocation information
     public String getDetails() {
 
         return "Allocation ID: " + allocationId

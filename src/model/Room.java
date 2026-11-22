@@ -89,6 +89,22 @@ public class Room {
         return false;
     }
     
+
+	public boolean releaseSpace() {
+	    if (occupancy <= 0) {
+	        return false;
+	    }
+	
+	    occupancy--;
+	
+	    if (status.equals("OCCUPIED")) {
+	        status = "AVAILABLE";
+	    }
+	
+	    return true;
+	}
+
+    
     public void displayRoom() {
         System.out.println("Room ID: " + roomId);
         System.out.println("Room Number: " + roomNo);
