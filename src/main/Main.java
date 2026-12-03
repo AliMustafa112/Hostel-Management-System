@@ -1,7 +1,15 @@
 package main;
 import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import model.*;
 public class Main {
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+    static String today() {
+        return LocalDate.now().format(DATE_FORMAT);
+    }
+
     static Scanner input = new Scanner(System.in);
     static Student[] students = new Student[50];
     static Room[] rooms = {
@@ -72,7 +80,7 @@ public class Main {
         String id = "ST" + String.format("%03d", studentCount + 1);
         students[studentCount] = new Student(id, name, phone);
         fees[studentCount] = new HostelFee(
-                "F" + (studentCount + 1), id, 15000, "30-11-2026");
+                "F" + (studentCount + 1), id, 15000, LocalDate.now().plusMonths(1).format(DATE_FORMAT));
         studentCount++;
         System.out.println("Student registered. ID: " + id);
     }
@@ -140,7 +148,7 @@ public class Main {
         } else {
             RoomAllocation allocation = new RoomAllocation(
                     "A" + (allocationCount + 1),
-                    student, room, "22-11-2026");
+                    student, room, today());
             if (allocation.create()) {
                 allocations[allocationCount] = allocation;
                 allocationCount++;
@@ -186,10 +194,10 @@ public class Main {
         Complaint complaint;
         if (type == 1) {
             complaint = new FacilityComplaint(
-                    id, description, "22-11-2026", detail);
+                    id, description, today(), detail);
         } else {
             complaint = new ServiceComplaint(
-                    id, description, "22-11-2026", detail);
+                    id, description, today(), detail);
         }
         if (complaint.submit()) {
             complaints[complaintCount] = complaint;
@@ -257,7 +265,7 @@ public class Main {
         }
         Payment payment = new Payment(
                 "P" + (paymentCount + 1),
-                amount, "22-11-2026", method, fee);
+                amount, today(), method, fee);
         if (payment.record()) {
             paymentCount++;
             System.out.println("Payment recorded successfully.");

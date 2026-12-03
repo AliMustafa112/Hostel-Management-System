@@ -1,5 +1,8 @@
 package model;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 public class HostelAdministrator extends Staff {
 
     private int adminLevel;
@@ -49,7 +52,8 @@ public class HostelAdministrator extends Staff {
 
     public RoomAllocation allocateRoom(Student student, Room room) {
         RoomAllocation allocation = new RoomAllocation(
-                "A001", student, room, "22-11-2026");
+                "A001", student, room,
+                LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
 
         if (allocation.create()) {
             return allocation;
