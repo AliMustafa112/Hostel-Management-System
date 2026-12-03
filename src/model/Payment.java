@@ -51,7 +51,8 @@ public class Payment {
 
     public boolean validate() {
         return !recorded && hostelFee != null
-                && amount > 0
+                && Double.isFinite(amount) && amount > 0
+                && method != null && !method.trim().isEmpty()
                 && amount <= hostelFee.calculateBalance();
     }
 

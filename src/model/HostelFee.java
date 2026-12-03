@@ -10,6 +10,9 @@ public class HostelFee {
 
     public HostelFee(String feeId, String studentId,
                      double amountDue, String dueDate) {
+        if (!Double.isFinite(amountDue) || amountDue < 0) {
+            throw new IllegalArgumentException("Fee amount must be finite and nonnegative.");
+        }
         this.feeId = feeId;
         this.studentId = studentId;
         this.amountDue = amountDue;
@@ -42,7 +45,7 @@ public class HostelFee {
     }
 
     public boolean updateDue(double amount) {
-        if (amount < 0 || amount < amountPaid) {
+        if (!Double.isFinite(amount) || amount < 0 || amount < amountPaid) {
             return false;
         }
 
@@ -55,7 +58,7 @@ public class HostelFee {
     }
 
     public boolean recordPayment(double amount) {
-        if (amount <= 0 || amount > calculateBalance()) {
+        if (!Double.isFinite(amount) || amount <= 0 || amount > calculateBalance()) {
             return false;
         }
 
