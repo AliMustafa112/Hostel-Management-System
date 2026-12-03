@@ -66,8 +66,34 @@ javac -d out src/model/*.java src/main/Main.java
 java -cp out main.Main
 ```
 
-A JDK is required.
+A JDK 17 or newer is required. If Java is not on your PATH, set `JAVA_HOME`
+to your JDK directory and use `$JAVA_HOME/bin/javac` and `$JAVA_HOME/bin/java`.
+
+## Verify the project
+
+From the project root, run:
+
+```bash
+bash scripts/verify.sh
+```
+
+The script compiles both applications separately, runs console payment and room
+regression tests, exercises a complete console session, and runs the Swing
+reference's service tests. It uses temporary build folders and removes them when
+finished. It accepts `JAVA_HOME` and checks Java 17 source compatibility.
+The reference's GUI screenshot test must be run separately with a graphical
+display; see [its instructions](study-reference/README.md).
+
+## Project layout
+
+- `src/`: the console application described above.
+- `tests/`: console model regression tests and a scripted menu session.
+- `study-reference/`: a separate AI-assisted Swing study reference with services
+  and tests. See [the reference notes](study-reference/README.md) for its scope.
+
+Compile these applications separately because they use the same package and class
+names. Eclipse currently includes only the root `src` directory.
 
 ## Notes
 
-This is a basic console application created for coursework. Records are stored in arrays while the program is running and are not saved after exiting. The rooms, hostel fee amount, and sample dates are set in the source code for demonstration purposes.
+This is a basic console application created for coursework. Records are stored in arrays while the program is running and are not saved after exiting. The rooms and hostel fee amount are set in the source code for demonstration purposes. New allocations, complaints, and payments use the computer's current date; fees are due one calendar month after registration.
