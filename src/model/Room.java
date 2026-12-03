@@ -10,6 +10,9 @@ public class Room {
     private String status;
 
     public Room(String roomId, String roomNo, int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Room capacity must be positive.");
+        }
         this.roomId = roomId;
         this.roomNo = roomNo;
         this.capacity = capacity;
@@ -48,6 +51,9 @@ public class Room {
     public void setCapacity(int capacity) {
         if (capacity > 0 && capacity >= occupancy) {
             this.capacity = capacity;
+            if (!status.equals("MAINTENANCE")) {
+                status = occupancy == capacity ? "OCCUPIED" : "AVAILABLE";
+            }
         }
     }
 
@@ -64,6 +70,9 @@ public class Room {
         if (newStatus.equals("AVAILABLE")
                 || newStatus.equals("OCCUPIED")
                 || newStatus.equals("MAINTENANCE")) {
+            if (newStatus.equals("AVAILABLE") && occupancy >= capacity) {
+                return false;
+            }
             status = newStatus;
             return true;
         }
