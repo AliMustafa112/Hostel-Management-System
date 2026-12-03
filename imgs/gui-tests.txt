@@ -1,0 +1,1 @@
+PASS: Swing launch, all 5 tabs, allocation, full-room dialog, complaint submission, fee payment.

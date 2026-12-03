@@ -1,0 +1,17 @@
+PASS: registration
+PASS: empty name
+PASS: allocate and update occupancy
+PASS: full room
+PASS: duplicate allocation
+PASS: cancel and release
+PASS: unknown student
+PASS: complaint ID, owner and status
+PASS: empty complaint
+PASS: OCP additional creator
+PASS: complaint transition
+PASS: fee payment
+PASS: nonnumeric payment
+PASS: nonfinite payment
+PASS: overpayment
+PASS: invalid payments do not change balance
+TOTAL: 16 passed

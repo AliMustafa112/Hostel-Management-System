@@ -138,8 +138,3 @@ The GUI test opens the window and checks allocation, a full-room error,
 complaint submission, and payment. It saves screenshots in `evidence/`.
 To check both the console and GUI service code from the repository root, run
 `bash scripts/verify.sh`.
-
-## Notes
-
-This is an in-memory prototype without login or role permissions. The GUI
-version was developed with AI assistance, as recorded in the Git history.
